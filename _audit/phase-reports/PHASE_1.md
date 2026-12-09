@@ -108,29 +108,29 @@ Measured against the Phase 0 branch:
 <details><summary>Backend commits this session (after <code>b063d73</code>)</summary>
 
 ```
-9b2a713 test: failing test for clinician session list when the patient row is missing
-4eb8129 fix(clinician): 404 instead of 500 when a linked patient row is missing
-d16de70 refactor(db): SQLAlchemy 2.0 DeclarativeBase with typed Mapped columns
-024e5c8 build(types): mypy strict on gaitcore, default checking on app
-d792c67 fix(logging): route remaining print() calls through logging; lint bans print
-99a88f8 build: pre-commit hooks for ruff, ruff format, mypy and detect-secrets
-7eedc3e fix(pre-commit): honour ruff excludes when hooks pass explicit filenames
-36eb5bb test: failing tests for proxy-aware, spoof-resistant client IP (F10)
-e294b21 fix(ratelimit): derive client IP from trusted proxy hops, not the socket peer
-77ccbe2 test: failing tests for /healthz
-b282fb8 feat(api): /healthz checks database connectivity for the Render health check
-e0ee698 test: failing test for the Postgres driver SQLAlchemy 2.1 selects
-7edd884 fix(deps): use psycopg 3, the driver SQLAlchemy 2.1 picks for postgresql://
-ee1208b test: upgrade a real create_all database with rows in every table
-89afcf8 fix(db): baseline reconciles legacy create_all drift when adopting tables
-4d45898 test: failing test for bound parameters (password hashes) in DB error text
-a2fd9aa fix(logging): hide SQL bound parameters from exceptions and logs
-26ec903 test: legacy fixture advances Postgres sequences; upgraded DB must accept new rows
-abd6785 build(docker): slim non-root image that migrates, then serves one uvicorn worker
-b90ffdf build(render): Blueprint for the Docker web service with /healthz
-5f3d886 ci: lint, typecheck, test on SQLite+Postgres, pip-audit, docker build; Dependabot
-7ddc49b docs: accurate README with capture protocol, CONTRIBUTING, architecture, env vars
-c43d05c docs(audit): security probe v3 for the app/ layout; Phase 1 evidence
+f94d1ea test: failing test for clinician session list when the patient row is missing
+b702ac3 fix(clinician): 404 instead of 500 when a linked patient row is missing
+97bb93c refactor(db): SQLAlchemy 2.0 DeclarativeBase with typed Mapped columns
+efbe209 build(types): mypy strict on gaitcore, default checking on app
+097a4da fix(logging): route remaining print() calls through logging; lint bans print
+0353495 build: pre-commit hooks for ruff, ruff format, mypy and detect-secrets
+82a7735 fix(pre-commit): honour ruff excludes when hooks pass explicit filenames
+676f19a test: failing tests for proxy-aware, spoof-resistant client IP (F10)
+87b5f07 fix(ratelimit): derive client IP from trusted proxy hops, not the socket peer
+0fd6774 test: failing tests for /healthz
+b1a6f0c feat(api): /healthz checks database connectivity for the Render health check
+e503310 test: failing test for the Postgres driver SQLAlchemy 2.1 selects
+196ecf3 fix(deps): use psycopg 3, the driver SQLAlchemy 2.1 picks for postgresql://
+2e9eaab test: upgrade a real create_all database with rows in every table
+f45f415 fix(db): baseline reconciles legacy create_all drift when adopting tables
+7ace3da test: failing test for bound parameters (password hashes) in DB error text
+3c242c9 fix(logging): hide SQL bound parameters from exceptions and logs
+99bafef test: legacy fixture advances Postgres sequences; upgraded DB must accept new rows
+fade88c build(docker): slim non-root image that migrates, then serves one uvicorn worker
+1b4df17 build(render): Blueprint for the Docker web service with /healthz
+99ddb34 ci: lint, typecheck, test on SQLite+Postgres, pip-audit, docker build; Dependabot
+3e19eba docs: accurate README with capture protocol, CONTRIBUTING, architecture, env vars
+697c3ae docs(audit): security probe v3 for the app/ layout; Phase 1 evidence
 ```
 </details>
 
@@ -292,13 +292,13 @@ Wait 5 minutes between runs, since the window has to expire.
 11. **Rate limiter stays in-process** (`ponytail:` note in `ratelimit.py`). The image runs one uvicorn
     worker on one instance; scaling out needs Postgres/Redis-backed counts.
 12. **Mistakes made and corrected this session** (no history rewritten):
-    - I committed `99a88f8` (pre-commit) before noticing its ruff hooks ignored the excludes. Its first
+    - I committed `0353495` (pre-commit) before noticing its ruff hooks ignored the excludes. Its first
       run reformatted `_audit/` and `alembic/versions/`, including the audit test spec. I restored those
       files to HEAD before any commit (`_audit/tests/test_angles_audit.py` is unchanged since Phase 0;
-      verified with `git diff`), and fixed the hook in `7eedc3e`.
+      verified with `git diff`), and fixed the hook in `82a7735`.
     - My first Docker e2e seed used explicit ids without advancing Postgres sequences, which caused a
       500 on register. That was a fixture artifact, not a migration bug. The fixture now mirrors
-      production, and the migration test asserts new rows can be inserted (`26ec903`). The same run is
+      production, and the migration test asserts new rows can be inserted (`99bafef`). The same run is
       what exposed the bcrypt-hash log leak.
 13. **New findings (not in the audit), all fixed with a failing test first:**
     - Postgres driver mismatch (would have stopped production starting);
