@@ -54,29 +54,29 @@ Source of truth for which phase is next. Plan: [REBUILD_PLAN.md](REBUILD_PLAN.md
 - Evidence: backend 119 passed (SQLite + Postgres 16), audit spec unchanged (7 failed / 11 passed, Phase 2); frontend 18 passed; security probe v3 11/16 → 14/16 PASS; walk01 output byte-identical to Phase 0; Docker image verified against Postgres seeded with a legacy create_all schema.
 - Backend commits:
   - earlier session: `b7e9408` plan amendment · `f17025c` golden test · `649a337` gaitcore/app split · `1f7402b` remove src/ · `f2c646c` pyproject + uv.lock + PyJWT · `ecf9fe9` validated settings · `d9f6f1c` Alembic baseline · `00f81d4`/`2b1b863` F15 · `d55e252`/`236777b` auth hardening · `3908373`/`3b5249f` observability · `a5f3aad`/`89f08e8` invite codes · `210d303` ruff format · `f385e5c` lint · `b063d73` wip
-  - `9b2a713` test: failing test for clinician session list when the patient row is missing
-  - `4eb8129` fix(clinician): 404 instead of 500 when a linked patient row is missing
-  - `d16de70` refactor(db): SQLAlchemy 2.0 DeclarativeBase with typed Mapped columns
-  - `024e5c8` build(types): mypy strict on gaitcore, default checking on app
-  - `d792c67` fix(logging): route remaining print() calls through logging; lint bans print
-  - `99a88f8` build: pre-commit hooks for ruff, ruff format, mypy and detect-secrets
-  - `7eedc3e` fix(pre-commit): honour ruff excludes when hooks pass explicit filenames
-  - `36eb5bb` test: failing tests for proxy-aware, spoof-resistant client IP (F10)
-  - `e294b21` fix(ratelimit): derive client IP from trusted proxy hops, not the socket peer
-  - `77ccbe2` test: failing tests for /healthz
-  - `b282fb8` feat(api): /healthz checks database connectivity for the Render health check
-  - `e0ee698` test: failing test for the Postgres driver SQLAlchemy 2.1 selects
-  - `7edd884` fix(deps): use psycopg 3, the driver SQLAlchemy 2.1 picks for postgresql://
-  - `ee1208b` test: upgrade a real create_all database with rows in every table
-  - `89afcf8` fix(db): baseline reconciles legacy create_all drift when adopting tables
-  - `4d45898` test: failing test for bound parameters (password hashes) in DB error text
-  - `a2fd9aa` fix(logging): hide SQL bound parameters from exceptions and logs
-  - `26ec903` test: legacy fixture advances Postgres sequences; upgraded DB must accept new rows
-  - `abd6785` build(docker): slim non-root image that migrates, then serves one uvicorn worker
-  - `b90ffdf` build(render): Blueprint for the Docker web service with /healthz
-  - `5f3d886` ci: lint, typecheck, test on SQLite+Postgres, pip-audit, docker build; Dependabot
-  - `7ddc49b` docs: accurate README with capture protocol, CONTRIBUTING, architecture, env vars
-  - `c43d05c` docs(audit): security probe v3 for the app/ layout; Phase 1 evidence
+  - `f94d1ea` test: failing test for clinician session list when the patient row is missing
+  - `b702ac3` fix(clinician): 404 instead of 500 when a linked patient row is missing
+  - `97bb93c` refactor(db): SQLAlchemy 2.0 DeclarativeBase with typed Mapped columns
+  - `efbe209` build(types): mypy strict on gaitcore, default checking on app
+  - `097a4da` fix(logging): route remaining print() calls through logging; lint bans print
+  - `0353495` build: pre-commit hooks for ruff, ruff format, mypy and detect-secrets
+  - `82a7735` fix(pre-commit): honour ruff excludes when hooks pass explicit filenames
+  - `676f19a` test: failing tests for proxy-aware, spoof-resistant client IP (F10)
+  - `87b5f07` fix(ratelimit): derive client IP from trusted proxy hops, not the socket peer
+  - `0fd6774` test: failing tests for /healthz
+  - `b1a6f0c` feat(api): /healthz checks database connectivity for the Render health check
+  - `e503310` test: failing test for the Postgres driver SQLAlchemy 2.1 selects
+  - `196ecf3` fix(deps): use psycopg 3, the driver SQLAlchemy 2.1 picks for postgresql://
+  - `2e9eaab` test: upgrade a real create_all database with rows in every table
+  - `f45f415` fix(db): baseline reconciles legacy create_all drift when adopting tables
+  - `7ace3da` test: failing test for bound parameters (password hashes) in DB error text
+  - `3c242c9` fix(logging): hide SQL bound parameters from exceptions and logs
+  - `99bafef` test: legacy fixture advances Postgres sequences; upgraded DB must accept new rows
+  - `fade88c` build(docker): slim non-root image that migrates, then serves one uvicorn worker
+  - `1b4df17` build(render): Blueprint for the Docker web service with /healthz
+  - `99ddb34` ci: lint, typecheck, test on SQLite+Postgres, pip-audit, docker build; Dependabot
+  - `3e19eba` docs: accurate README with capture protocol, CONTRIBUTING, architecture, env vars
+  - `697c3ae` docs(audit): security probe v3 for the app/ layout; Phase 1 evidence
   - (next) docs(audit): Phase 1 report and progress
 - Frontend commits:
   - `96ebe3c` build: migrate Create React App to Vite + Vitest, TypeScript with allowJs
