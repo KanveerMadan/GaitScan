@@ -1,4 +1,4 @@
-# Amended audit spec vs the PRE-Phase-2 code (commit 2ddd461 tree, mediapipe 0.10.9)
+# Amended audit spec vs the PRE-Phase-2 code (commit 68ebb92 tree, mediapipe 0.10.9)
 
 ## 1. Direct run (new API names don't exist yet -> import/type errors)
 E         comparison failed
