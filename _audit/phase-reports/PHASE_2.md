@@ -38,7 +38,7 @@ on the required upgrade. With the amendment it passes **18/18**, and it is porte
 
 | # | Criterion (Step 2) | Result | Evidence |
 |---|---|---|---|
-| 1 | MediaPipe upgrade first, own commit; same model as Tasks for Web; deltas; golden; CI ignores removed | **PASS** (synthetic part: see note) | `21ec11f`: 1.0.1, `pose_landmarker_full` float16/1, SHA-256 `5134a3aa…11b1`. Linux arm64 deltas, walk01: lower-limb median 6.0 px (p95 32.8), knee median 2.2° (p95 11.6°). For scale, the platform switch alone (macOS → Linux on 0.10.9) gives 0.8°. Golden unchanged, not regenerated. Both protobuf ignores removed; pip-audit clean without ignores. Note: a rendered synthetic figure is detected in only 5/120 frames on 1.0.1 (55/120 on 0.10.9), so synthetic checks are at the landmark level. `phase2_mediapipe_upgrade.txt` |
+| 1 | MediaPipe upgrade first, own commit; same model as Tasks for Web; deltas; golden; CI ignores removed | **PASS** (synthetic part: see note) | `5fe861a`: 1.0.1, `pose_landmarker_full` float16/1, SHA-256 `5134a3aa…11b1`. Linux arm64 deltas, walk01: lower-limb median 6.0 px (p95 32.8), knee median 2.2° (p95 11.6°). For scale, the platform switch alone (macOS → Linux on 0.10.9) gives 0.8°. Golden unchanged, not regenerated. Both protobuf ignores removed; pip-audit clean without ignores. Note: a rendered synthetic figure is detected in only 5/120 frames on 1.0.1 (55/120 on 0.10.9), so synthetic checks are at the landmark level. `phase2_mediapipe_upgrade.txt` |
 | 2 | Pixel-space angles; portrait 121.9° test passes | **PASS** | `test_aspect_ratio_preserves_angle_on_portrait_video` passes (amended call, same numbers) |
 | 3 | Low-visibility landmarks masked, never used | **PASS** | `signals.masked_xy`; no interpolation; strides touching a masked frame give no knee value (`test_measurement.py`) |
 | 4 | Smoothing justified | **PASS** | 2nd-order Butterworth, filtfilt, 6 Hz, Gustafsson initial conditions. Basis: Winter 2009 (textbook convention; not re-read this session) plus synthetic tests: signal kept within 2% of range, noise RMS −30%+ |
@@ -46,10 +46,10 @@ on the required upgrade. With the amendment it passes **18/18**, and it is porte
 | 6 | Segmentation excludes turns, out-of-frame, ramps | **PASS** (synthetic) | `test_measurement.py` segmentation tests. Out-of-frame is excluded per landmark (deviation 3) |
 | 7 | Quality gate with specific reasons; variants table; **walk01's usable segments accepted** | **PASS / FAIL** | All bad variants and synthetic cases are rejected with the right code (table below). **walk01 is rejected (`too_little_walking`): FAIL.** See `phase2_walk01_diagnosis.txt` and deviation 2 |
 | 8 | Optional floor calibration | **PASS** (API) | `calib_x1/y1/x2/y2` + `calib_distance_m`; step length and speed within 2% of synthetic truth; absent without calibration; bad input gets 422 `bad_calibration`. No frontend picker (Phase 4) |
-| 9 | Remove the REMOVE list incl. risk score, classifier, modes, exercises, Groq, `legacy_display.py` | **PASS** | `82df61b`. `app/services/display.py` (the legacy wording filter; there is no `legacy_display.py`) deleted; `groq` removed from the lock; OpenAPI and responses free of removed keys (`test_api_v3`, audit spec) |
+| 9 | Remove the REMOVE list incl. risk score, classifier, modes, exercises, Groq, `legacy_display.py` | **PASS** | `e048779`. `app/services/display.py` (the legacy wording filter; there is no `legacy_display.py`) deleted; `groq` removed from the lock; OpenAPI and responses free of removed keys (`test_api_v3`, audit spec) |
 | 10 | Migration archives values (tested); `pipeline_version`; legacy labelled, never in trends | **PASS** | `0003`; `test_upgrade_keeps_every_value…` and `test_0003_downgrade_restores…` (SQLite + Postgres 16); `legacy: true` in responses; trend uses current-version sessions only |
 | 11 | Units on every metric; quality indicator on every result | **PASS** | `test_result_has_units_quality_and_versions`; no error ranges (Phase 3) |
-| 12 | Audit tests pass unchanged, then ported | **PASS after an approved amendment** | 18/18. `a7efac2` (amendment), `437a0f1` (byte-identical port + identity test). Deviation 1 |
+| 12 | Audit tests pass unchanged, then ported | **PASS after an approved amendment** | 18/18. `47e8623` (amendment), `fa13003` (byte-identical port + identity test). Deviation 1 |
 | 13 | Re-run every probe; simulated 60% knee loss visible | **PASS** (synthetic) / **N/A on walk01** | walk01 is rejected, so the user would see the rejection reason. On the synthetic walker, right peak knee flexion goes 56.3° → 22.5° (left 56.7° unchanged) |
 | 14 | Frontend: no removed metrics, rejection reasons clear | **PASS** | `03286dd`; frontend tests 20/20 |
 | V3 | mypy strict, ruff, suites, pip-audit without ignores | **PASS** | below. CI on a PR not run (human action 2) |
@@ -127,7 +127,7 @@ behind the view threshold is an **assumption**, to be checked in Phase 3.
     - app and DB: `alembic/versions/0003_v3_measurements.py`, `app/schemas.py`, `app/core/copy.py`;
     - tests: `test_measurement.py`, `test_api_v3.py`, `test_audit_spec.py`.
   - Of the total, `_audit/`: 28 files, +932 / −195.
-- **Backend F14 commits** `596f82e`, `56347cf`: 2 files.
+- **Backend F14 commits** `a857142`, `2194f5c`: 2 files.
 - **Frontend:** 4 files, +283 / −808 (`App.jsx` 2,050 → 1,323 lines; new `src/measurements.jsx`).
 
 ## Migration and data-archive evidence
@@ -215,7 +215,7 @@ The Docker image (final tree) runs 0001 → 0002 → 0003 at startup and serves 
 
 ## Deviations
 
-### 1. Audit spec amended (approved by Kanveer on 2026-10-03; commit `a7efac2`)
+### 1. Audit spec amended (approved by Kanveer on 2026-10-03; commit `47e8623`)
 
 Four tests encoded V1 expectations that V3 removes, and one broke with the required MediaPipe 1.0.1
 upgrade (`mediapipe.solutions` no longer exists). The owner approved an amendment with conditions:
@@ -249,7 +249,7 @@ The rule is kept. The ways to accept walk01 would be:
 Each of those breaks a Phase 2 requirement or the overfitting rule. Consequence: no accepted
 real-video result exists yet. Accuracy on real footage is Phase 3's job (OpenCap lab data).
 
-### 3. Design corrections found on real data (`3d99bc8`)
+### 3. Design corrections found on real data (`93242eb`)
 
 These came from walk01's geometry. They are not tuned to its numbers; each has a physical basis:
 - **Speed averaging:** pelvis speed averaged over one step period (0.5 s) instead of 1 s.
@@ -261,13 +261,13 @@ These came from walk01's geometry. They are not tuned to its numbers; each has a
 I also changed one test I'd written earlier in this phase (out-of-frame), as explained in that
 commit. None of these changes made walk01 pass.
 
-### 4. Cadence uses the balanced mean (`d201767`)
+### 4. Cadence uses the balanced mean (`69bf9be`)
 
 The stability probe showed a constant per-leg timing offset biasing cadence: 117.4 for a truth of
 110. Cadence and step time now average the L→R and R→L step means. The golden was regenerated for
 this intentional change.
 
-### 5. `/analyze` runs in the thread pool, one at a time (`82df61b`, `56347cf`)
+### 5. `/analyze` runs in the thread pool, one at a time (`e048779`, `2194f5c`)
 
 Making the handler a plain `def` ended the event-loop stall (28.7 s → 0.02 s). A process lock then
 keeps two pose runs from overlapping (F14). Both are small slices of Phase 4 tasks 1–2; the
