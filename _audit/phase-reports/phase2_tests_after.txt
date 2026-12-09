@@ -1,11 +1,11 @@
-# Phase 2 backend tests (SQLite) 05578e9
+# Phase 2 backend tests (SQLite) 21526d0
 
 158 passed, 1 skipped (after the F14 lock commit; 157 before it)
 
 # Postgres 16 (docker postgres:16)
 161 passed, 3 warnings in 53.42s
 
-# Audit spec (_audit/tests, amended a7efac2)
+# Audit spec (_audit/tests, amended 47e8623)
 PASSED _audit/tests/test_angles_audit.py::test_angle_known_values[A0-B0-C0-90.0]
 PASSED _audit/tests/test_angles_audit.py::test_angle_known_values[A1-B1-C1-180.0]
 PASSED _audit/tests/test_angles_audit.py::test_angle_known_values[A2-B2-C2-0.0]
